@@ -90,7 +90,13 @@ app.get("/api/auth/protected", protect, (req, res) => {
     userId: req.userId,
   });
 });
-
+app.get('/api/health', (req, res) => {
+  res.json({
+    status: 'OK',
+    message: 'Your API is running',
+    timestamp: new Date().toISOString()
+  });
+});
 // =========================
 // HEALTH CHECK
 // =========================
